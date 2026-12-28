@@ -31,7 +31,7 @@ article{padding:32px clamp(20px,5vw,52px);margin:32px auto 70px;background:#fffa
 <g fill="#e7a540" font-size="27"><text x="62" y="96">✦</text><text x="306" y="68">✧</text><text x="337" y="147">✦</text><text x="33" y="198">✧</text></g>
 </svg>
 <aside><svg viewBox="0 0 300 380"><use href="#garden"/></svg></aside><aside><svg viewBox="0 0 300 380"><use href="#garden"/></svg></aside>
-<p id="wish" aria-live="polite">五十岁啦，给自己许个愿吧。</p><button id="go">许好愿了，吹蜡烛</button><footer>永远爱你的老公和子岩 ♡</footer>
+<p id="wish" aria-live="polite">五十岁啦，给自己许个愿吧。</p><button id="go">吹蜡烛</button>
 <a hidden id="read" href="#album">我们写给你的两封信 ↓</a></main><div id="paper"></div>
 
 <script>const [garden,petals,go,wish]=["garden","petals","go","wish"].map(id=>document.getElementById(id));
@@ -39,10 +39,13 @@ for(let j=0;j<8;j++)petals.innerHTML+='<ellipse cy="-13" rx="8" ry="14" fill="cu
 for(let [x,y,s,c] of [[53,63,1.3,'#f69277'],[120,154,1.5,'#fffdf2'],[45,225,1.9,'#d95849'],[196,246,1.2,'#ffad88'],[121,305,1.7,'#f58579'],[260,345,1,'#fffdf2']]){
 garden.innerHTML+='<g transform="translate('+x+' '+y+')"><path d="M0 0Q20 80 -50 350" fill="none" stroke="#728659" stroke-width="3"/><use href="#leaf" y="100"/><use href="#leaf" transform="translate(0 125) scale(-1 1)"/><use href="#flower" color="'+c+'" transform="scale('+s+')"/></g>'}
 go.onclick=()=>{
-if(document.body.classList.contains('out'))return relight()
-document.body.classList.add('out');wish.textContent='愿你的心愿，一件件都实现。';go.textContent='再许一个愿 ♡'
+if(go.disabled)return
+go.disabled=true;go.hidden=true
+document.body.classList.add('out')
+wish.textContent='生日快乐，愿你岁岁平安。'
+setTimeout(()=>document.getElementById('album')?.scrollIntoView(),1400)
 if(!matchMedia('(prefers-reduced-motion:reduce)').matches)for(let j=0;j<65;j++){let a=document.createElement('i');document.body.append(a);a.style.left=Math.random()*100+'%';a.style.background=['#e88a78','#f9bf64','#df5542','#9db095'][j%4];a.animate([{transform:'none'},{transform:'translate(45px,110vh) rotate(540deg)'}],{duration:2100+Math.random()*2000,delay:Math.random()*850}).onfinish=()=>a.remove()}}
-const relight=()=>{document.body.classList.remove('out');go.textContent='许好愿了，吹蜡烛';wish.textContent='这一次，许一个只属于自己的愿望。'}
+
 
 async function openAlbum(){
 const token=location.hash.slice(1);
